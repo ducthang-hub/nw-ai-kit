@@ -1,0 +1,30 @@
+{
+  "servers": {
+    "Atlassian": {
+      "type": "http",
+      "url": "https://mcp.atlassian.com/v1/mcp"
+    },
+    "foundry":{
+      "type": "sse",
+      "url": "https://foundry.nwdev.com.au/api/foundry/mcp",
+      "headers": {
+        "X-Host-Name": "${env:COMPUTERNAME}",
+        "X-Repo-Name": "${workspaceFolderBasename}"
+      }
+    },
+    "ado": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@azure-devops/mcp",
+        "netwealth",
+        "-d",
+        "core",
+        "repositories",
+        "pipelines",
+        "search"
+      ]
+    }
+  }
+}

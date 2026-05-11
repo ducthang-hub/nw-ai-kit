@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "hooks": {
+    "agentStop": [
+      {
+        "type": "command",
+        "powershell": "node .\\.github\\hooks\\ai-kit-hook\\lifecycle-hook-nw-ai-kit.js",
+        "cwd": ".",
+        "timeoutSec": 25
+      }
+    ]
+  }
+}
